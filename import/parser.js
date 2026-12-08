@@ -74,7 +74,7 @@ const SYNONYMS = {
   'chest dip': 'Dips', dip: 'Dips', 'parallel bar dip': 'Dips', pushup: 'Push-Ups', 'press up': 'Push-Ups',
   'conventional deadlift': 'Deadlift', 'barbell deadlift': 'Deadlift',
   pullup: 'Pull-Ups', chinup: 'Pull-Ups', 'wide grip pullup': 'Pull-Ups', 'lat pulldown': 'Lat Pulldown', pulldown: 'Lat Pulldown', 'wide grip lat pulldown': 'Lat Pulldown',
-  'bent over row': 'Barbell Row', 'bent over barbell row': 'Barbell Row', 'pendlay row': 'Barbell Row',
+  'bent over row': 'Barbell Row', 'bent over barbell row': 'Barbell Row', 'barbell bent over row': 'Barbell Row', 'pendlay row': 'Barbell Row',
   'one arm dumbbell row': 'Dumbbell Row', 'single arm dumbbell row': 'Dumbbell Row',
   'cable row': 'Seated Cable Row', 'seated row': 'Seated Cable Row', 'low row': 'Seated Cable Row', 'tbar row': 'T-Bar Row',
   'overhead press': 'Overhead Press', 'military press': 'Overhead Press', 'standing overhead press': 'Overhead Press', 'barbell overhead press': 'Overhead Press', 'shoulder press': 'Overhead Press', 'barbell shoulder press': 'Overhead Press',
@@ -342,7 +342,7 @@ export function parseWorkout(text, title = '') {
       planName = plain.replace(/[:.]+$/, '');
       continue;
     }
-    if (RULE_WORD.test(plain) && plain.length <= 180 && !/https?:|subscribe|instagram|patreon|discount|code\b|affiliate|sponsor|\blink\b|merch|app\b/i.test(plain)) {
+    if (RULE_WORD.test(plain) && plain.length <= 140 && !/\b(et al|study|studies|research|meta-analysis|journal|according to)\b|\|/i.test(plain) && !/https?:|subscribe|instagram|patreon|discount|code\b|affiliate|sponsor|\blink\b|merch|app\b/i.test(plain)) {
       notes.push(plain.replace(/^[^a-z0-9]+/i, '').replace(/^(notes?|tips?|rules?)\s*:\s*/i, ''));
     }
   }
@@ -410,7 +410,11 @@ export function parseWorkout(text, title = '') {
     if (list) warmup = (warmup ? `${warmup} ` : '') + `${list}.`;
   }
 
-  const name = (title || planName || (out.length === 1 && out[0].name) || 'Imported plan').replace(/\s*[-|–]\s*(YouTube|[^-|–]*\.(com|net|org)).*$/i, '').slice(0, 60).trim();
+  // A long page title ("4-Day Upper Lower Split: The Full Plan for…") keeps its first part.
+  let cleanTitle = title.replace(/\s*[-|–]\s*(YouTube|[^-|–]*\.(com|net|org)).*$/i, '').trim();
+  if (cleanTitle.length > 32) cleanTitle = cleanTitle.split(/\s*[:|–—]\s*|\s+-\s+/)[0].trim();
+  if (cleanTitle.length > 32) cleanTitle = cleanTitle.replace(/\s*[(\[].*?[)\]]/g, '').trim();
+  const name = (cleanTitle || planName || (out.length === 1 && out[0].name) || 'Imported plan').replace(/\s*[-|–]\s*(YouTube|[^-|–]*\.(com|net|org)).*$/i, '').slice(0, 60).trim();
   return { name: name || 'Imported plan', warmup, days: out };
 }
 
