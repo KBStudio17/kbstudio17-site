@@ -176,7 +176,7 @@ const REST_WORD = /^(rest|off|recovery|rest day|day off|active recovery|rest\/re
 const RULE_WORD = /\b(rest(ing)? (for |about )?\d|\d+\s*(-\s*\d+\s*)?(sec|secs|seconds|min|mins|minutes) (of )?rest|between sets|rpe|rir|reps? in reserve|(short of|to|until) failure|tempo|warm[- ]?up|add (weight|\d)|increase the (weight|load)|deload|superset)\b/i;
 // Sentence words: a line with these is prose, not an exercise name.
 const PROSE_FIRST = /^(a|an|the|for|but|as|take|examples?|this|these|that|those|if|when|to|and|or|so|you|your|in|on|with|while|also|then|it|its|we|our|i|my|of|by|from|use|using|do|try|keep|make|here|there|what|why|how|want|get|best|most|some|each|every|many|both|after|before|between|because|which|who|perform|start|finish|alternatively|instead|plus)\b/i;
-const PROSE_WORD = /\b(you|your|youll|youre|is|are|was|were|will|can|should|would|could|works?|hits?|includes?|also|helps?|targets?|builds?|allows?|means|which|that|this|these|than|because|focus on|at|into|it|we|our)\b/i;
+const PROSE_WORD = /\b(in the|of the|on the|for the|to the|yourself|apply|you|your|youll|youre|is|are|was|were|will|can|should|would|could|works?|hits?|includes?|also|helps?|targets?|builds?|allows?|means|which|that|this|these|than|because|focus on|at|into|it|we|our)\b/i;
 const SPLIT_ONLY = /^(push|pull|legs?|upper|lower|full ?body|chest|back|arms|shoulders|core|cardio|rest)([\s/&+,-]+(push|pull|legs?|upper|lower|full ?body|chest|back|arms|shoulders|core|cardio|rest))*$/i;
 
 /** Sets × reps in a line: "4x8-10", "3 sets of 12", "4 × 8", "3 sets x 10 reps", "30 min". */
@@ -349,15 +349,26 @@ export function parseWorkout(text, title = '') {
 
   const seenNames = new Set();
   const biggest = Math.max(0, ...days.map((d) => d.exercises.length));
+  const dayKey = (d) => norm(d.name).replace(/\b(focus|day|workout|session)\b/g, '').replace(/\s+/g, ' ').trim();
+  // Days with the same name are one day repeated (a summary table, a recap): keep the first real copy
+  // (3+ exercises), or else the fullest one.
+  const fullest = new Map();
+  for (const d of days) {
+    const k = dayKey(d);
+    if (!k) continue;
+    const had = fullest.get(k);
+    if (!had || (had.exercises.length < 3 && d.exercises.length > had.exercises.length)) fullest.set(k, d);
+  }
   const kept = days.filter((d) => {
     if (!d.exercises.length) return false;
-    // A program that names its weekdays is taken as written; otherwise skip stray sections and repeats of a day.
+    const key = dayKey(d);
+    if (key && fullest.get(key) !== d) return false;
+    // A program that names its weekdays is otherwise taken as written (the same workout twice a week is real).
     if (d.weekday !== undefined) return true;
+    // Otherwise skip stray one-line sections and exact repeats.
     if (biggest >= 4 && d.exercises.length < 2) return false;
-    const key = norm(d.name).replace(/\b(focus|day|workout|session)\b/g, '').replace(/\s+/g, ' ').trim();
     const sig = d.exercises.map((e) => e.name).join('|');
-    if ((key && seenNames.has(key)) || seenNames.has(sig)) return false;
-    if (key) seenNames.add(key);
+    if (seenNames.has(sig)) return false;
     seenNames.add(sig);
     return true;
   });

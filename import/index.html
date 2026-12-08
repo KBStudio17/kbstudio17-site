@@ -237,6 +237,7 @@ $('go').onclick = async () => {
   if (!src && !file) return showError('Paste a link or the workout, or upload a file.');
 
   $('go').disabled = true; $('working').hidden = false;
+  $('result').hidden = true; $('share').hidden = true;
   $('working-text').textContent = isUrl ? 'Reading the page…' : 'Reading the workout…';
   try {
     let title = '';
