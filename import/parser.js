@@ -414,8 +414,8 @@ export function parseWorkout(text, title = '') {
   let cleanTitle = title.replace(/\s*[-|–]\s*(YouTube|[^-|–]*\.(com|net|org)).*$/i, '').trim();
   if (cleanTitle.length > 32) cleanTitle = cleanTitle.split(/\s*[:|–—]\s*|\s+-\s+/)[0].trim();
   if (cleanTitle.length > 32) cleanTitle = cleanTitle.replace(/\s*[(\[].*?[)\]]/g, '').trim();
-  const name = (cleanTitle || planName || (out.length === 1 && out[0].name) || 'Imported plan').replace(/\s*[-|–]\s*(YouTube|[^-|–]*\.(com|net|org)).*$/i, '').slice(0, 60).trim();
-  return { name: name || 'Imported plan', warmup, days: out };
+  const name = (cleanTitle || planName || (out.length === 1 && out[0].name) || 'Imported workout').replace(/\s*[-|–]\s*(YouTube|[^-|–]*\.(com|net|org)).*$/i, '').slice(0, 60).trim();
+  return { name: name || 'Imported workout', warmup, days: out };
 }
 
 // ---------- tables (CSV from spreadsheets, pasted tables) ----------
@@ -502,7 +502,7 @@ export function shareLink(plan) {
     d[day.weekday] = list;
     if (day.name.trim()) dn[day.weekday] = day.name.trim().slice(0, 30);
   }
-  const packed = { v: 1, n: plan.name.trim().slice(0, 60) || 'Imported plan', w: plan.warmup.trim().slice(0, 500), d, ...(Object.keys(dn).length ? { dn } : {}) };
+  const packed = { v: 1, n: plan.name.trim().slice(0, 60) || 'Imported workout', w: plan.warmup.trim().slice(0, 500), d, ...(Object.keys(dn).length ? { dn } : {}) };
   // Parentheses and quotes are encoded too, so Messages doesn't cut the link short.
   return 'https://www.kbstudio17.com/w#' + encodeURIComponent(JSON.stringify(packed)).replace(/[()'!*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 }

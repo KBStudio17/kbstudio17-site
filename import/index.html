@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Ad Finem Importer</title>
-<meta name="description" content="Turn any workout you find online into an Ad Finem plan. Paste a link, upload a file or a photo, and open it in the app." />
+<meta name="description" content="Turn any workout you find online into an Ad Finem workout. Paste a link, upload a file or a photo, and open it in the app." />
 <meta name="color-scheme" content="dark" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,7 +73,7 @@
   <header>
     <div class="brand">Ad Finem</div>
     <h1>Bring any workout into Ad Finem</h1>
-    <p class="lead">Found a program online? Paste the link, upload a file or a photo, and get it as a plan you can open in the app.</p>
+    <p class="lead">Found a program online? Paste the link, upload a file or a photo, and get it as a workout you can open in the app.</p>
   </header>
 
   <section class="card" id="input">
@@ -85,15 +85,15 @@
       <div id="chip" class="file-chip" hidden><span id="chip-name"></span><button type="button" class="x" id="chip-x" aria-label="Remove file">×</button></div>
     </div>
     <span class="small">Links to web pages or YouTube videos (from the video's description). Files: PDF, photo or screenshot, Word, Excel, CSV or text.</span>
-    <div class="row"><button type="button" class="primary" id="go">Make my plan</button></div>
+    <div class="row"><button type="button" class="primary" id="go">Make my workout</button></div>
     <p class="error" id="err" hidden></p>
     <div class="working" id="working" hidden><div class="spin"></div><span id="working-text">Reading the workout…</span></div>
   </section>
 
   <section class="card" id="result" hidden>
-    <span class="label">Your plan</span>
+    <span class="label">Your workout</span>
     <p class="small" style="margin:0">Check it over and fix anything that came through wrong.</p>
-    <input type="text" id="plan-name" aria-label="Plan name" maxlength="60" />
+    <input type="text" id="plan-name" aria-label="Workout name" maxlength="60" />
     <label class="small" for="plan-note">Note shown at the start of every workout</label>
     <textarea id="plan-note" maxlength="500"></textarea>
     <div id="days"></div>
@@ -105,13 +105,13 @@
     <div class="row">
       <a class="btn primary" id="open" href="#">Open in Ad Finem</a>
       <button type="button" id="copy">Copy link</button>
-      <a class="btn" id="sms" href="#">Text it</a>
+      <a class="btn" id="sms" href="#">Share</a>
     </div>
-    <p class="small" style="margin:0">On your phone, tap Open in Ad Finem. On a computer, text the link to your phone or to a client. Opening a shared plan needs Ad Finem Pro.</p>
+    <p class="small" style="margin:0">On your phone, tap Open in Ad Finem. On a computer, send the link to your phone or to a client. Opening a shared workout needs Ad Finem Pro.</p>
     <p class="stores" style="margin:0">Don't have the app? <a href="https://apps.apple.com/app/id6818596183">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.kbstudio.adfinem">Google Play</a></p>
   </section>
 
-  <footer>Files are read on your device. Links are read by our server to make the plan; nothing is stored. <a href="https://www.kbstudio17.com/ad-finem-privacy.html">Privacy</a> · KB Studio 17</footer>
+  <footer>Files are read on your device. Links are read by our server to make the workout; nothing is stored. <a href="https://www.kbstudio17.com/ad-finem-privacy.html">Privacy</a> · KB Studio 17</footer>
 </div>
 
 <script type="module">
@@ -314,10 +314,17 @@ $('plan-note').oninput = (e) => { plan.warmup = e.target.value; update(); };
 
 function update() {
   const link = shareLink(plan);
-  const name = plan.name.trim() || 'Imported plan';
+  const name = plan.name.trim() || 'Imported workout';
   $('open').href = link;
-  $('sms').href = 'sms:?&body=' + encodeURIComponent(`Here's the "${name}" workout plan in Ad Finem. Tap to add it:\n${link}`);
+  $('sms').href = 'sms:?&body=' + encodeURIComponent(`Here's the "${name}" workout in Ad Finem. Tap to add it:\n${link}`);
 }
+
+$('sms').onclick = async (e) => {
+  if (!navigator.share) return; // no share sheet (most computers): the sms: link opens Messages
+  e.preventDefault();
+  const name = plan.name.trim() || 'Imported workout';
+  try { await navigator.share({ text: `Here's the "${name}" workout in Ad Finem. Tap to add it:\n${shareLink(plan)}` }); } catch {}
+};
 
 $('copy').onclick = async () => {
   const link = shareLink(plan);
