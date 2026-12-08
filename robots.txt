@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /shop-admin.html
+Disallow: /api/
+
+Sitemap: https://www.kbstudio17.com/sitemap.xml

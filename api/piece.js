@@ -41,5 +41,5 @@ module.exports = async (req, res) => {
 <meta name="twitter:card" content="summary_large_image"/>
 <meta http-equiv="refresh" content="0; url=${esc(target)}"/><link rel="canonical" href="${esc(target)}"/>
 <script>location.replace(${JSON.stringify(target)});</script>
-</head><body style="background:#070706;color:#f4efe4;font-family:sans-serif;padding:40px"><p><a style="color:#e0b56b" href="${esc(target)}">${esc(item.name)} at KB Studio 17 Woodworking</a></p></body></html>`);
+</head><body style="background:#f5f2e8;color:#232b1d;font-family:sans-serif;padding:40px"><p><a style="color:#3f5a30" href="${esc(target)}">${esc(item.name)} at KB Studio 17 Woodworking</a></p></body></html>`);
 };

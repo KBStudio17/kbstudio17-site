@@ -112,6 +112,34 @@
     ]);
   }
 
+  // Product data for search engines (Google reads this to show price, photo and stock in results).
+  function productData() {
+    try {
+      var base = location.origin + '/';
+      var list = items.map(function (it, n) {
+        var p = {
+          '@type': 'Product', name: it.name, sku: it.id,
+          description: String(it.description || it.name).replace(/\s+/g, ' ').trim(),
+          image: (it.photos || []).map(function (ph) { return base + ph; }),
+          url: base + 'piece/' + it.id,
+          brand: { '@type': 'Brand', name: 'KB Studio 17' },
+          material: 'Wood',
+          offers: {
+            '@type': 'Offer', priceCurrency: 'USD', price: (it.price / 100).toFixed(2),
+            availability: it.status === 'sold' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition', url: base + 'piece/' + it.id,
+            seller: { '@type': 'Organization', name: 'KB Studio 17' }
+          }
+        };
+        return { '@type': 'ListItem', position: n + 1, item: p };
+      });
+      var s = document.getElementById('shop-ld') || document.createElement('script');
+      s.type = 'application/ld+json'; s.id = 'shop-ld';
+      s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'KB Studio 17 Woodworking', itemListElement: list });
+      document.head.appendChild(s);
+    } catch (e) {}
+  }
+
   function render() {
     var avail = items.filter(function (i) { return i.status !== 'sold'; });
     var sold = items.filter(function (i) { return i.status === 'sold'; });
@@ -177,7 +205,7 @@
   function load() {
     return fetch('shop/inventory.json', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(function (d) { items = (d.items || []).filter(function (i) { return i && i.id && i.photos; }); render(); })
+      .then(function (d) { items = (d.items || []).filter(function (i) { return i && i.id && i.photos; }); render(); productData(); })
       .catch(function () { root.replaceChildren(el('p', { class: 'shop-empty', text: 'The shop could not load. Please refresh the page.' })); });
   }
 
