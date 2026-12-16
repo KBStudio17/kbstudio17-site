@@ -275,7 +275,7 @@ button.button.is-soldout,button.button.is-soldout:disabled{background:#e7e5d8;bo
   .admin-row{grid-template-columns:1fr}
 }
 
-/* ===== Don't Buck Nature — new page layout (append to style.css; nothing above is changed) ===== */
+/* ===== Don't Buck Nature: new page layout (nothing above is changed) ===== */
 .dbn-lead h1{max-width:16ch;margin-top:4px}
 .dbn-lead .lead{max-width:62ch}
 .fdr-figure{margin:clamp(28px,4vw,44px) 0 0}
@@ -291,3 +291,5 @@ button.button.is-soldout,button.button.is-soldout:disabled{background:#e7e5d8;bo
 .dbn-price span{font-family:var(--sans);font-weight:500;font-size:.95rem;color:var(--soft)}
 .dbn-shirt-card small{color:var(--soft);font-size:.88rem;display:block;margin-top:14px}
 @media(max-width:850px){.dbn-shirt-card{grid-template-columns:1fr}}
+.dbn-quote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.32;color:var(--moss-strong);margin:18px 0 22px;max-width:34ch}
+.dbn-quote cite{display:block;margin-top:14px;font-family:var(--sans);font-style:normal;font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}
