@@ -173,6 +173,19 @@
       "status": "sold",
       "createdAt": "2026-11-14T00:30:27.872Z",
       "soldAt": "2026-11-14T00:51:25.845Z"
+    },
+    {
+      "id": "kb-studio-17-pocket-tee",
+      "name": "KB Studio 17 Pocket Tee",
+      "price": 3000,
+      "shipping": null,
+      "description": "A soft, garment-dyed heavyweight pocket tee in a washed blue, with the KB Studio 17 nail-heart printed on the chest pocket. Relaxed fit, midweight ring-spun cotton. Printed to order and shipped to you through the KB Studio 17 shop.",
+      "photos": [
+        "shop/photos/kb-pocket-tee.jpg"
+      ],
+      "status": "available",
+      "external": "https://kb-studio-17-shop.fourthwall.com/products/kb-studio-17-pocket-tee",
+      "createdAt": "2026-12-16T15:40:00.000Z"
     }
   ]
 }

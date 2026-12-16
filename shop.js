@@ -36,6 +36,10 @@
   }
   function action(item, big) {
     var cls = 'button ' + (big ? '' : 'small-button ');
+    if (item.external) {
+      // Print-on-demand item (e.g. apparel): the button links out to the Fourthwall shop.
+      return el('a', { class: cls + 'primary', href: item.external, target: '_blank', rel: 'noopener', text: 'Buy · ' + money(item.price), onclick: function (e) { e.stopPropagation(); } });
+    }
     if (item.status === 'sold') {
       // Sold: the purchase button stays in place but greyed out, with a quiet link to ask for something similar.
       return el('div', { class: 'shop-sold-actions' }, [
@@ -93,7 +97,12 @@
     var sold = item.status === 'sold';
     // Sold pieces are a record only: one photo, no detail view. Available pieces open to all their photos.
     var attrs = { class: 'shop-card' + (sold ? ' is-sold' : '') };
-    if (!sold) {
+    if (item.external) {
+      // External (print-on-demand) item: the whole card opens the Fourthwall product page.
+      attrs.tabindex = '0'; attrs.role = 'link'; attrs['aria-label'] = item.name;
+      attrs.onclick = function () { window.open(item.external, '_blank', 'noopener'); };
+      attrs.onkeydown = function (e) { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); window.open(item.external, '_blank', 'noopener'); } };
+    } else if (!sold) {
       attrs.tabindex = '0'; attrs.role = 'button'; attrs['aria-label'] = item.name;
       attrs.onclick = function () { open(item); };
       attrs.onkeydown = function (e) { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(item); } };
@@ -116,7 +125,7 @@
   function productData() {
     try {
       var base = location.origin + '/';
-      var list = items.map(function (it, n) {
+      var list = items.filter(function (it) { return !it.external; }).map(function (it, n) {
         var p = {
           '@type': 'Product', name: it.name, sku: it.id,
           description: String(it.description || it.name).replace(/\s+/g, ' ').trim(),
@@ -141,9 +150,11 @@
   }
 
   function render() {
-    var avail = items.filter(function (i) { return i.status !== 'sold'; });
-    var sold = items.filter(function (i) { return i.status === 'sold'; });
-    var list = filter === 'available' ? avail : avail.concat(sold);
+    var ext = items.filter(function (i) { return i.external; });
+    var avail = items.filter(function (i) { return !i.external && i.status !== 'sold'; });
+    var sold = items.filter(function (i) { return !i.external && i.status === 'sold'; });
+    // External (print-on-demand) items always sit last in the grid.
+    var list = (filter === 'available' ? avail : avail.concat(sold)).concat(ext);
     filters.hidden = !sold.length || !avail.length;
     if (!list.length) {
       root.replaceChildren(el('p', { class: 'shop-empty', text: items.length
@@ -192,7 +203,7 @@
     var id = decodeURIComponent(location.hash.slice(HASH.length));
     var item = items.filter(function (i) { return i.id === id; })[0];
     var shop = document.getElementById('shop');
-    if (!item) { if (shop) shop.scrollIntoView(); return; }
+    if (!item || item.external) { if (shop) shop.scrollIntoView(); return; }
     var soldOpens = !!root.querySelector('.shop-card.is-sold[role="button"]');
     if (dialog.open) dialog.close();
     if (item.status !== 'sold' || soldOpens) open(item);
