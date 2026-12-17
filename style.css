@@ -49,18 +49,19 @@ button.button:disabled{opacity:.6;cursor:wait}
 .link-button{padding:6px 0;border:0;background:none;color:var(--moss);font:inherit;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* Home hero */
-.hero{position:relative;padding:clamp(56px,8vw,104px) clamp(20px,6vw,96px);display:grid;grid-template-columns:minmax(0,.9fr) 1.1fr;align-items:center;gap:clamp(30px,5vw,72px);overflow:hidden;border-bottom:1px solid var(--line);background:url("assets/ridge.svg") bottom center/max(100%,900px) clamp(70px,11vw,150px) no-repeat var(--bg);padding-bottom:clamp(120px,16vw,220px)}
+.hero{position:relative;padding:clamp(36px,5vw,66px) clamp(20px,6vw,96px);display:grid;grid-template-columns:minmax(0,.9fr) 1.1fr;align-items:center;gap:clamp(30px,5vw,72px);overflow:hidden;border-bottom:1px solid var(--line);background:url("assets/ridge.svg") bottom center/max(100%,900px) clamp(70px,11vw,150px) no-repeat var(--bg);padding-bottom:clamp(96px,13vw,180px)}
 .hero-copy{position:relative;z-index:1;max-width:720px}
 .hero-emblem{position:relative;z-index:1;width:100%}
 .hero-emblem svg{display:block;width:100%;max-width:720px;height:auto;margin:0 auto}
 
 /* Three plain statements under the hero */
-.trust-strip{width:min(1120px,calc(100% - 40px));margin:clamp(40px,6vw,72px) auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.trust-strip{width:min(1120px,calc(100% - 40px));margin:clamp(28px,3.6vw,44px) auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
 .trust-strip strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.2;margin-bottom:8px}
 .trust-strip p{color:var(--muted);margin:0}
 
 /* Sections and pages */
-.section,.page{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:clamp(52px,7vw,96px) 0}
+.section,.page{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:clamp(22px,2.8vw,34px) 0}
+.page,.trust-strip+.section,.trust-strip+.section[hidden]+.section{padding-top:clamp(32px,4vw,52px)}
 .section.narrow{width:min(760px,calc(100% - 40px))}
 .page h1{max-width:820px}
 .feature-grid{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -71,7 +72,7 @@ a.feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);co
 .feature-card p{color:var(--muted);margin:0}
 .feature-card small{margin-top:auto;padding-top:8px;color:var(--moss);font-weight:600;font-size:.95rem}
 .thumb,.mini-icon,.icon,.sketch{display:none}
-.callout{padding:clamp(26px,4vw,44px);margin-top:40px}
+.callout{padding:clamp(26px,4vw,44px);margin-top:28px}
 .callout h2{margin-bottom:14px}
 .callout p{color:var(--muted);max-width:700px}
 .callout .button{margin-top:10px}
@@ -88,16 +89,16 @@ a.feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);co
 .home-piece span{color:var(--clay);font-weight:600}
 
 /* Bands */
-.sustainability-band{width:min(1120px,calc(100% - 40px));margin:0 auto clamp(48px,7vw,80px);padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,48px);align-items:center;background:var(--sage);border-radius:calc(var(--radius) + 8px)}
+.sustainability-band{width:min(1120px,calc(100% - 40px));margin:clamp(8px,1vw,12px) auto clamp(24px,3vw,36px);padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,48px);align-items:center;background:var(--sage);border-radius:calc(var(--radius) + 8px)}
 .sustainability-band p:last-child{margin:0;color:var(--text);font-size:1.08rem}
-.quote-band{width:min(1120px,calc(100% - 40px));margin:0 auto clamp(48px,7vw,80px);padding:clamp(26px,4vw,40px) 0;display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,44px);align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote-band{width:min(1120px,calc(100% - 40px));margin:clamp(8px,1vw,12px) auto clamp(24px,3vw,36px);padding:clamp(26px,4vw,40px) 0;display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,44px);align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .quote-band p{margin:0;color:var(--muted);max-width:680px}
 .quote-band h2{margin-bottom:12px}
 .circle-mark{width:132px;height:132px;display:grid;place-items:center;border-radius:50%;background:var(--sage)}
 .circle-mark img{width:62%;display:block}
 
 /* Woodworking: three notes */
-.principles-grid,.impact-band{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px);margin:clamp(36px,5vw,56px) 0}
+.principles-grid,.impact-band{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px);margin:clamp(28px,3.4vw,42px) 0}
 .impact-band{width:min(1120px,calc(100% - 40px));margin-left:auto;margin-right:auto}
 .principles-grid article,.impact-band article{padding-top:18px;border-top:2px solid var(--sage-deep)}
 .principles-grid span,.impact-band span{display:none}
@@ -105,7 +106,7 @@ a.feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);co
 .principles-grid p,.impact-band p{color:var(--muted);margin:0}
 
 /* Apps */
-.showcase-grid{display:grid;gap:26px;margin-top:38px}
+.showcase-grid{display:grid;gap:22px;margin-top:28px}
 .showcase-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;text-decoration:none;color:var(--text);transition:transform .2s ease,box-shadow .2s ease}
 .showcase-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);color:var(--text)}
 .showcase-card img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
@@ -136,13 +137,13 @@ a.feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);co
 
 /* Footer */
 .site-footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(60px,10vw,140px);background:url("assets/ridge-dark.svg") bottom center/max(100%,900px) 100% no-repeat}
-.site-footer{position:relative;margin-top:clamp(110px,16vw,210px);padding:38px 20px 52px;background:var(--moss-strong);color:#dfe6d2;text-align:center}
+.site-footer{position:relative;margin-top:clamp(84px,12.5vw,170px);padding:38px 20px 52px;background:var(--moss-strong);color:#dfe6d2;text-align:center}
 .site-footer p{margin:0 0 6px}
 .site-footer a{color:#fff}
 .site-footer a:hover{color:#fff;text-decoration-thickness:2px}
 
 /* Woodworking shop */
-.shop{margin:clamp(44px,6vw,64px) 0;scroll-margin-top:150px}
+.shop{margin:clamp(30px,3.6vw,44px) 0;scroll-margin-top:150px}
 .shop-mark{display:block;width:84px;height:auto;margin:0 0 16px}
 .shop-kinds{margin-top:0}
 .shop-terms{margin:14px 0 0;color:var(--muted);font-size:.96rem}
@@ -194,7 +195,7 @@ button.button.is-soldout,button.button.is-soldout:disabled{background:#e7e5d8;bo
 .shop-close:hover{background:var(--sage)}
 
 /* Reviews */
-.reviews{margin:0 0 clamp(44px,6vw,64px);scroll-margin-top:150px}
+.reviews{margin:0 0 clamp(30px,3.6vw,44px);scroll-margin-top:150px}
 .reviews-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .reviews-summary{margin:10px 0 0;color:var(--muted)}
 .stars{color:#a86a12;letter-spacing:.1em;font-size:1.05rem;white-space:nowrap}
